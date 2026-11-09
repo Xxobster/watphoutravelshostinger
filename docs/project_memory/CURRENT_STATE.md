@@ -10,7 +10,9 @@ Production is **https://www.watphou-travels.com** (apex `https://watphou-travels
 
 Done: `WATPHOU_ENV` = `production` in server `wp-config.php` (no noindex, no Staging banner, no staging auth), WordPress `home`/`siteurl` = `https://www.watphou-travels.com`, `blog_public` = 1, staging hostnames replaced in DB (one-off plugin, serialized-safe, then removed; previous values kept in option `watphou_golive_prev`), SSL active with HTTPS redirect, server cache on, Yoast sitemap `https://www.watphou-travels.com/sitemap_index.xml`, Wix legacy 301s verified, 6 plugin updates applied (Yoast 28.8, Hostinger plugins), WP File Manager removed (WT-133). `watphoutravels.site` is no longer used: disconnected from the site and its auto-renewal is off (expires 2027-09-14). Outgoing From is derived from the home host: `bookings@watphou-travels.com`.
 
-Open: Google Search Console (sitemap), contact-form test from a phone off the office network, phone/visual QA of the live site, cleanup of dead staging mu-plugins (`watphou-public-hosts.php`, `watphou-staging-gate.php`) and the three inactive duplicate `watphou-core-*` plugins, keep Wix paid 2–4 weeks.
+Also 2026-11-09: rewrite rules re-flushed in a web request after a CLI flush broke /tours/ pages; Yoast index tables cleaned of staging hosts; default "Hello world!" post set to draft; old inactive watphou-core copies removed. Full crawl clean. WARNING: test prices (66/77/88 per person tables) are visible on the live site; replace with real prices or revert to From $XX.
+
+Open: Search Console done (sitemap submitted); contact-form test from a phone off the office network, phone/visual QA of the live site, cleanup of dead staging mu-plugins (`watphou-public-hosts.php`, `watphou-staging-gate.php`) and the three inactive duplicate `watphou-core-*` plugins, keep Wix paid 2–4 weeks.
 
 (Historic staging summary follows.)
 
