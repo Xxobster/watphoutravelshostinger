@@ -529,3 +529,13 @@ Destination **place names** stay English except French **4000 îles**. The form 
 **Impact:** Theme 2.6.0, `watphou-core` 1.9.0, `watphou-bookings` 1.3.0. Task WT-145.
 
 ---
+
+## 2026-11-09 — Go-live by nameserver change to Hostinger
+
+**Decision:** Joker only registers `watphou-travels.com`; its DNS was hosted by Wix (`ns6/ns7.wixdns.net`) and cannot be edited without Wix access. We connected the domain in hPanel and switched the Joker nameservers to `orbit.dns-parking.com` / `horizon.dns-parking.com`. Canonical host is `www`; the apex redirects 301 via `.htaccess` (the hPanel redirect tool also matched `www` and looped, so it was deleted). `WATPHOU_ENV=production`; WP File Manager removed; `watphoutravels.site` retired (auto-renewal off).
+
+**Reason:** Owner instruction 2026-11-09 (Wix obsolete). No MX/TXT existed on the old zone, so no mail was affected.
+
+**Impact:** Revert by restoring the Wix nameservers at Joker. Task WT-111, WT-133.
+
+---

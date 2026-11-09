@@ -1,8 +1,19 @@
 # Current State — Watphou Travels
 
-**Last updated:** 2026-10-16 (tour price table + Send Inquiry form page, WT-145)
+**Last updated:** 2026-11-09 (GO-LIVE: production on https://www.watphou-travels.com)
 
 ## Summary
+
+## GO-LIVE 2026-11-09 (supersedes the staging text below)
+
+Production is **https://www.watphou-travels.com** (apex `https://watphou-travels.com` 301 → `www`, rule in `.htaccess`). Nameservers at Joker were changed from Wix (`ns6/ns7.wixdns.net`) to Hostinger (`orbit.dns-parking.com`, `horizon.dns-parking.com`); the DNS zone is now managed in Hostinger (A `156.67.222.31`, AAAA, `www` CNAME, Hostinger MX/SPF/DKIM/DMARC records auto-created; no mailbox exists). Wix is obsolete and kept only a few weeks as fallback. Revert = set the two Wix nameservers back at Joker (Wix zone untouched). Backups: manual hPanel backup 2026-11-09 18:16 before changes; DNS snapshot in `bkp/golive-dns-before-2026-11-09/` (git-ignored).
+
+Done: `WATPHOU_ENV` = `production` in server `wp-config.php` (no noindex, no Staging banner, no staging auth), WordPress `home`/`siteurl` = `https://www.watphou-travels.com`, `blog_public` = 1, staging hostnames replaced in DB (one-off plugin, serialized-safe, then removed; previous values kept in option `watphou_golive_prev`), SSL active with HTTPS redirect, server cache on, Yoast sitemap `https://www.watphou-travels.com/sitemap_index.xml`, Wix legacy 301s verified, 6 plugin updates applied (Yoast 28.8, Hostinger plugins), WP File Manager removed (WT-133). `watphoutravels.site` is no longer used: disconnected from the site and its auto-renewal is off (expires 2027-09-14). Outgoing From is derived from the home host: `bookings@watphou-travels.com`.
+
+Open: Google Search Console (sitemap), contact-form test from a phone off the office network, phone/visual QA of the live site, cleanup of dead staging mu-plugins (`watphou-public-hosts.php`, `watphou-staging-gate.php`) and the three inactive duplicate `watphou-core-*` plugins, keep Wix paid 2–4 weeks.
+
+(Historic staging summary follows.)
+
 
 Staging is live on **https://watphoutravels.site** (also **https://www.watphoutravels.site**) with the classic PHP theme. The Hostinger preview name `darkslategray-snake-182151.hostingersite.com` still serves the same WordPress install, but it is **not** the URL to send customers: some networks return NXDOMAIN for `*.hostingersite.com`. September 2026 package texts are imported (15 tours + tailor-made page). Public prices stay **From $XX**. Search engines see `noindex, nofollow`. The front end is **open**; WordPress admin still requires a login. Live Wix (`watphou-travels.com`) is unchanged.
 

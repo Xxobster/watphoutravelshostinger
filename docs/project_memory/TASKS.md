@@ -42,7 +42,7 @@
 | WT-107 | Complete Search Engine Optimization (SEO) for the highest possible Google ranking | staging technical SEO **100 / 100** (live 2026-09-24); Lighthouse-style **90 / 100** (only fail is intentional `noindex`); production indexing still blocked |
 | WT-109 | Deploy custom theme + plugins + content to Hostinger temporary domain | done |
 | WT-110 | Finish Polylang admin wizard on staging (EN default hide URL; FR/TH empty drafts) | done (superseded: FR/TH now published English placeholders, not empty drafts) |
-| WT-111 | Production cutover checklist (DNS A/www only; SSL; remove noindex; SMTP test) | pending |
+| WT-111 | Production cutover checklist (DNS A/www only; SSL; remove noindex; SMTP test) | DONE 2026-11-09 except Search Console + phone form test (NS moved to Hostinger instead of A records; see DECISIONS) |
 | WT-112 | Manager Quick edit tours + remove front “Edit website” + Wix favicon | done |
 | WT-113 | Google Analytics 4 (GA4) measurement ID (`G-XXXXXXXX`) — paste in Settings → Watphou Travels | blocked (need client ID; do not invent) |
 | WT-114 | Google Search Console HTML verification — **real domain only**, never the Hostinger temporary address | blocked (need client code + production domain) |
@@ -64,7 +64,7 @@
 | WT-130 | Standardize menu capitalization; rename Book Online to Request a quote; fix French/Thai language Uniform Resource Locators (URLs) | done |
 | WT-131 | September 2026 tour photos + homepage hero slideshow; keep English/French/Thai when following in-language links | done |
 | WT-132 | Drop hero intervals to 2/5/10 seconds; translate leftover public English on French/Thai pages; French destination label 4000 îles | done |
-| WT-133 | Keep WordPress File Manager **on** while staging on `watphoutravels.site`. Deactivate it at real-domain cutover: it is a security issue on a public live site (file write as WordPress admin, often targeted). Until then leave it on for emergency overwrite of plugin files. | pending (leave on until live domain) |
+| WT-133 | Keep WordPress File Manager **on** while staging on `watphoutravels.site`. Deactivate it at real-domain cutover: it is a security issue on a public live site (file write as WordPress admin, often targeted). Until then leave it on for emergency overwrite of plugin files. | DONE 2026-11-09 (plugin removed) |
 | WT-134 | Simple Mail Transfer Protocol (SMTP): email both office Gmails from Hostinger `bookings@watphoutravels.site`; log send/fail on the booking | done |
 | WT-136 | Homepage: one-line gap under the hero; remove the decorative quotation mark under **Explore Southern Laos like Never Before** | done |
 | WT-137 | Reduce homepage browser memory: decode only current+next hero slides; 960-pixel hero files; listing photos `tour-card` 600×400 | done |
