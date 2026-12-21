@@ -1326,3 +1326,7 @@ Playwright (desktop 1280 and phone 390): day and overnight tables render; 6/8 pa
 ## 2026-10-16 — Sample price tables loader (core 1.9.1), local
 
 New 2-day/1-night tour got Twin/Double + Single rows (605/670, 550/620, 510/580); new 1-day tour got one Price column (605, 550, 510); tours that already had a table were left unchanged; loader ran once. Desktop and phone screenshots checked.
+
+## 2026-12-21 — SEO quick wins deploy, live
+
+PHP lint (8.3.6, cloud) clean on cf1d429. Live checks before and after: one canonical per page (home, listings, tours, destinations, duration archives in EN/FR/TH), new titles and descriptions, no PHP error, prices and tour schema types unchanged.

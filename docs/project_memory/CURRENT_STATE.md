@@ -96,6 +96,6 @@ The old DuckDNS demo on Virtual Private Server (VPS) `sm` was removed; `smbistro
 
 Menu item **Guide / FAQ** between Tailor-made and About Us, page slug `guide-faq` in EN / FR / TH (pages created once by `includes/guide-pages.php`, option `watphou_guide_pages_version`). Copy lives in `plugins/watphou-core/data/guide_content.json` (source: Watphou_Travels_Practical_Guide.pdf; Thai written from the English, needs a native-speaker review). Template `template-guide.php`; FAQPage structured data included. SEO title/description translations are in `data/ui_extras_i18n.json`.
 
-## SEO quick wins (2026-12-21, theme 2.7.5, core 1.11.5), NOT deployed
+## SEO quick wins (2026-12-21, theme 2.7.5, core 1.11.5), deployed
 
-Branch `seo-quick-wins-2026-12`: one canonical tag, short titles and meta descriptions for tour and duration pages (`data/seo_short_meta.json`), `TouristDestination` schema, reviewer photo alt text. New FR/TH title and description lines need customer review before deploy. Open: `/duration/*` archives duplicate the listing pages (recommended: canonical to the listing page). PHP lint not run (no PHP on the PC).
+Branch `seo-quick-wins-2026-12`: DEPLOYED to watphou-travels.com on 2026-12-21 (theme 2.7.5, core 1.11.5), with a canonical from `/duration/*` to the menu pages. Not yet merged to main. Open: Thai wording needs review by a Thai speaker; `/duration/*` URLs are still listed in `duration-sitemap.xml`. Restore: `bkp-seo-20261221-core-*.zip` and `bkp-seo-20261221-theme-*.zip` in the site root folder (outside public_html), extract over `wp-content/plugins` and `wp-content/themes/watphou-travels`.
