@@ -95,3 +95,7 @@ The old DuckDNS demo on Virtual Private Server (VPS) `sm` was removed; `smbistro
 ## Guide / FAQ page (2026-10-24, theme 2.7.0, core 1.11.0)
 
 Menu item **Guide / FAQ** between Tailor-made and About Us, page slug `guide-faq` in EN / FR / TH (pages created once by `includes/guide-pages.php`, option `watphou_guide_pages_version`). Copy lives in `plugins/watphou-core/data/guide_content.json` (source: Watphou_Travels_Practical_Guide.pdf; Thai written from the English, needs a native-speaker review). Template `template-guide.php`; FAQPage structured data included. SEO title/description translations are in `data/ui_extras_i18n.json`.
+
+## SEO quick wins (2026-12-21, theme 2.7.5, core 1.11.5), NOT deployed
+
+Branch `seo-quick-wins-2026-12`: one canonical tag, short titles and meta descriptions for tour and duration pages (`data/seo_short_meta.json`), `TouristDestination` schema, reviewer photo alt text. New FR/TH title and description lines need customer review before deploy. Open: `/duration/*` archives duplicate the listing pages (recommended: canonical to the listing page). PHP lint not run (no PHP on the PC).

@@ -140,6 +140,38 @@ function watphou_core_output_schema(): void {
 		return;
 	}
 
+	if ( is_tax( 'destination' ) ) {
+		$term = get_queried_object();
+		if ( ! $term instanceof WP_Term ) {
+			return;
+		}
+		$name = $term->name;
+		if ( function_exists( 'watphou_core_localize_destination_list' ) ) {
+			$name = watphou_core_localize_destination_list( $name );
+		}
+		$url    = function_exists( 'watphou_core_current_canonical_url' ) ? watphou_core_current_canonical_url() : (string) get_term_link( $term );
+		$schema = array(
+			'@context'         => 'https://schema.org',
+			'@type'            => 'TouristDestination',
+			'@id'              => $url . '#destination',
+			'name'             => html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ),
+			'url'              => $url,
+			'containedInPlace' => array(
+				'@type' => 'Country',
+				'name'  => 'Laos',
+			),
+			'inLanguage'       => function_exists( 'watphou_core_current_lang_slug' ) ? watphou_core_current_lang_slug() : 'en',
+		);
+		$text   = str_replace( '</p>', ' ', (string) get_the_archive_description() );
+		$text   = trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' ) ) );
+		if ( '' !== $text ) {
+			$schema['description'] = $text;
+		}
+		// JSON_HEX_TAG keeps term text from closing the script element.
+		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>' . "\n";
+		return;
+	}
+
 	if ( is_singular( 'tour' ) ) {
 		$pid   = get_the_ID();
 		$price = get_post_meta( $pid, 'tour_price_from', true );

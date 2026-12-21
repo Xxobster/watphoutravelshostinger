@@ -517,7 +517,7 @@ function watphou_core_render_google_reviews(): void {
 									<div class="wpt-review-who">
 										<span class="wpt-review-avatar" aria-hidden="true">
 											<?php if ( $review['photo'] ) : ?>
-												<img src="<?php echo esc_url( $review['photo'] ); ?>" alt="" width="70" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+												<img src="<?php echo esc_url( $review['photo'] ); ?>" alt="<?php echo esc_attr( $review['author'] ); ?>" width="70" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 											<?php endif; ?>
 											<span class="wpt-review-initial"><?php echo esc_html( $initial ); ?></span>
 										</span>

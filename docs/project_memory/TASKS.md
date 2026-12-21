@@ -143,3 +143,6 @@ Full detail: `docs/HOSTINGER_DEPLOYMENT.md`.
 
 **Automatic when a key exists:** Google Places Application Programming Interface (Places API) Place Details, `reviewsSort=NEWEST`, cached in WordPress option `watphou_google_reviews_cache` for one day. Key from `WATPHOU_GOOGLE_PLACES_KEY` in `wp-config.php` or Settings → Watphou Travels. Google returns at most five reviews per request; we keep rating ≥ 4 and backfill from `data/google-reviews.json`. Do not scrape Google as the production updater. Need a restricted Application Programming Interface key from the customer.
 
+## SEO quick wins (2026-12-21, theme 2.7.5, core 1.11.5), NOT deployed
+
+Branch `seo-quick-wins-2026-12`: one canonical tag, short titles and meta descriptions for tour and duration pages (`data/seo_short_meta.json`), `TouristDestination` schema, reviewer photo alt text. New FR/TH title and description lines need customer review before deploy. Open: `/duration/*` archives duplicate the listing pages (recommended: canonical to the listing page). PHP lint not run (no PHP on the PC).

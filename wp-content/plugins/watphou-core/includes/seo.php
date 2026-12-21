@@ -313,7 +313,13 @@ function watphou_core_tour_document_title( $title ) {
 		'th' => 'ทัวร์ส่วนตัว',
 	);
 	$suffix = $private[ $lang ] ?? $private['en'];
-	return $name . ' | ' . $suffix . ' | Watphou Travels';
+	// Keep the title within 60 characters: drop "Private tour" first, then the brand.
+	foreach ( array( $name . ' | ' . $suffix . ' | Watphou Travels', $name . ' | Watphou Travels' ) as $candidate ) {
+		if ( mb_strlen( html_entity_decode( $candidate, ENT_QUOTES, 'UTF-8' ) ) <= 60 ) {
+			return $candidate;
+		}
+	}
+	return $name;
 }
 
 function watphou_core_maybe_fix_quote_yoast_titles(): void {
@@ -503,9 +509,13 @@ function watphou_core_extra_seo_meta(): void {
 		'fr' => 'fr_FR',
 		'th' => 'th_TH',
 	);
-	$canon = watphou_core_current_canonical_url();
-	if ( '' !== $canon ) {
-		echo '<link rel="canonical" href="' . esc_url( $canon ) . '">' . "\n";
+	// Yoast already prints the canonical (URL set by watphou_core_https_canonical); only print it without Yoast.
+	if ( ! defined( 'WPSEO_VERSION' ) ) {
+		remove_action( 'wp_head', 'rel_canonical' );
+		$canon = watphou_core_current_canonical_url();
+		if ( '' !== $canon ) {
+			echo '<link rel="canonical" href="' . esc_url( $canon ) . '">' . "\n";
+		}
 	}
 	$en = watphou_core_english_alternate_url();
 	if ( '' !== $en ) {
@@ -665,4 +675,60 @@ function watphou_core_keyword_destination_intro( $description ) {
 		return $description;
 	}
 	return implode( '</p><p>', array_map( 'esc_html', $copy[ $slug ] ) );
+}
+
+/*
+ * Short titles (60 characters max) and meta descriptions (120-155) for tour pages
+ * and duration archives, EN / FR / TH. Texts live in data/seo_short_meta.json.
+ * Filters only: removing this block and the file undoes it.
+ */
+add_filter( 'pre_get_document_title', 'watphou_core_short_document_title', 102 );
+add_filter( 'wpseo_title', 'watphou_core_short_document_title', 102 );
+add_filter( 'wpseo_opengraph_title', 'watphou_core_short_document_title', 102 );
+add_filter( 'wpseo_twitter_title', 'watphou_core_short_document_title', 102 );
+add_filter( 'wpseo_metadesc', 'watphou_core_short_metadesc', 40 );
+add_filter( 'wpseo_opengraph_desc', 'watphou_core_short_metadesc', 40 );
+
+/**
+ * @return array{0:string,1:string}|null [title, meta description] for the current page.
+ */
+function watphou_core_short_meta_current(): ?array {
+	if ( is_admin() ) {
+		return null;
+	}
+	static $data = null;
+	if ( null === $data ) {
+		$file = WATPHOU_CORE_PATH . 'data/seo_short_meta.json';
+		$json = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
+		$data = is_array( $json ) ? $json : array();
+	}
+	$group = '';
+	$key   = '';
+	if ( is_singular( 'tour' ) ) {
+		$id = (int) get_queried_object_id();
+		if ( function_exists( 'pll_get_post' ) ) {
+			$id = (int) pll_get_post( $id, 'en' ) ?: $id;
+		}
+		$group = 'tour';
+		$key   = (string) preg_replace( '/-(?:2|3|fr|th)$/', '', (string) get_post_field( 'post_name', $id ) );
+	} elseif ( is_tax( 'duration' ) ) {
+		$term  = get_queried_object();
+		$group = 'duration';
+		$key   = ( $term instanceof WP_Term ) ? (string) preg_replace( '/-(?:fr|th)$/', '', $term->slug ) : '';
+	}
+	if ( '' === $key ) {
+		return null;
+	}
+	$lang = function_exists( 'watphou_core_current_lang_slug' ) ? watphou_core_current_lang_slug() : 'en';
+	return $data[ $group ][ $key ][ $lang ] ?? null;
+}
+
+function watphou_core_short_document_title( $title ) {
+	$meta = watphou_core_short_meta_current();
+	return $meta ? $meta[0] : $title;
+}
+
+function watphou_core_short_metadesc( $desc ) {
+	$meta = watphou_core_short_meta_current();
+	return $meta ? $meta[1] : $desc;
 }
