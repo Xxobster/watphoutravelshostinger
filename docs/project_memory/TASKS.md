@@ -44,7 +44,7 @@
 | WT-110 | Finish Polylang admin wizard on staging (EN default hide URL; FR/TH empty drafts) | done (superseded: FR/TH now published English placeholders, not empty drafts) |
 | WT-111 | Production cutover checklist (DNS A/www only; SSL; remove noindex; SMTP test) | pending |
 | WT-112 | Manager Quick edit tours + remove front “Edit website” + Wix favicon | done |
-| WT-113 | Google Analytics 4 (GA4) measurement ID (`G-XXXXXXXX`) — paste in Settings → Watphou Travels | blocked (need client ID; do not invent) |
+| WT-113 | Google Analytics 4 (GA4) measurement ID (`G-XXXXXXXX`) — paste in Settings → Watphou Travels | DONE 2026-12-21: `G-472VV10M04` set in Settings > Watphou Travels; `generate_lead` is a key event |
 | WT-114 | Google Search Console HTML verification — **real domain only**, never the Hostinger temporary address | blocked (need client code + production domain) |
 | WT-115 | EN/FR/TH review pack (Excel + PDF auto-drafts) | done |
 | WT-116 | Manager Excel import for tours + example workbook (3-Day Classic); fix Import packages 404 | done |

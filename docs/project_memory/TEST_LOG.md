@@ -1326,3 +1326,10 @@ Playwright (desktop 1280 and phone 390): day and overnight tables render; 6/8 pa
 ## 2026-10-16 — Sample price tables loader (core 1.9.1), local
 
 New 2-day/1-night tour got Twin/Double + Single rows (605/670, 550/620, 510/580); new 1-day tour got one Price column (605, 550, 510); tours that already had a table were left unchanged; loader ran once. Desktop and phone screenshots checked.
+
+## 2026-12-21 Google Analytics 4 live check (WT-113)
+
+- Tag `G-472VV10M04` present on `/`, `/fr/`, `/th/`.
+- Clean headless browser: `page_view` and `generate_lead` hits accepted (HTTP 204). The lead was a simulated `watphou:booking-sent` event (tour `SETUP TEST`), no inquiry was sent.
+- Analytics Realtime showed 1 active user.
+- Revert: clear the Google Analytics ID field in Settings > Watphou Travels.
