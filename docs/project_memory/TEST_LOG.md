@@ -1333,3 +1333,11 @@ New 2-day/1-night tour got Twin/Double + Single rows (605/670, 550/620, 510/580)
 - Clean headless browser: `page_view` and `generate_lead` hits accepted (HTTP 204). The lead was a simulated `watphou:booking-sent` event (tour `SETUP TEST`), no inquiry was sent.
 - Analytics Realtime showed 1 active user.
 - Revert: clear the Google Analytics ID field in Settings > Watphou Travels.
+
+## 2026-12-21 Cookie consent and Search Console link
+
+- Plugin `watphou-consent` 1.0.1 installed and active on production (wp-admin upload). Adds the banner for European time zones (Consent Mode) and the Analytics sentence on the EN and FR Privacy Policy.
+- Headless browser: Asia/Vientiane, no banner, `_ga` cookies set. Europe/Paris, banner shown and no cookie before Accept; Accept sets cookies; Decline and withdrawal leave none. No page errors.
+- Search Console domain property linked to the Analytics web stream; watphoutravelsocialmedia added as Search Console owner.
+- Revert: deactivate "Watphou Cookie Consent" in wp-admin > Plugins.
+
