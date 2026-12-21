@@ -1341,3 +1341,8 @@ New 2-day/1-night tour got Twin/Double + Single rows (605/670, 550/620, 510/580)
 - Search Console domain property linked to the Analytics web stream; watphoutravelsocialmedia added as Search Console owner.
 - Revert: deactivate "Watphou Cookie Consent" in wp-admin > Plugins.
 
+
+## 2026-12-21 French Privacy Policy cleanup
+
+- Removed the provisional lawyer-review paragraph from page 170 in wp-admin; live page checked.
+- `reviewed_en_fr_th.json` still holds that paragraph (FR and TH): a deploy that changes the file would restore it.
