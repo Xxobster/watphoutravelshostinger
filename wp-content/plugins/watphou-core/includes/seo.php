@@ -440,6 +440,27 @@ function watphou_core_https_canonical( $url ) {
 }
 
 /**
+ * Menu page URL matching the current /duration/ archive, or '' on any other page.
+ */
+function watphou_core_duration_menu_url(): string {
+	if ( ! is_tax( 'duration' ) || ! function_exists( 'watphou_page_url' ) ) {
+		return '';
+	}
+	$term = get_queried_object();
+	if ( ! $term instanceof WP_Term ) {
+		return '';
+	}
+	$pages = array(
+		'1-day'   => 'day-tours',
+		'2-day'   => '2-day-tours',
+		'3-day'   => '3-day-tours',
+		'4-6-day' => '4-6-day-tours',
+	);
+	$slug = (string) preg_replace( '/-(?:fr|th)$/', '', $term->slug );
+	return isset( $pages[ $slug ] ) ? set_url_scheme( watphou_page_url( $pages[ $slug ] ), 'https' ) : '';
+}
+
+/**
  * Absolute HTTPS canonical for the current public page (language-aware).
  */
 function watphou_core_current_canonical_url(): string {
@@ -453,6 +474,9 @@ function watphou_core_current_canonical_url(): string {
 		}
 		$archive = get_post_type_archive_link( is_string( $pt ) ? $pt : 'tour' );
 		$url     = is_string( $archive ) ? $archive : '';
+	} elseif ( '' !== watphou_core_duration_menu_url() ) {
+		// /duration/ archives list the same tours as the menu pages: point search engines there.
+		$url = watphou_core_duration_menu_url();
 	} elseif ( is_tax() || is_category() || is_tag() ) {
 		$term = get_queried_object();
 		if ( $term instanceof WP_Term ) {
@@ -483,6 +507,10 @@ function watphou_core_english_alternate_url(): string {
 		if ( $en_id > 0 ) {
 			return set_url_scheme( (string) get_permalink( $en_id ), 'https' );
 		}
+	}
+	$duration_url = watphou_core_duration_menu_url();
+	if ( '' !== $duration_url && function_exists( 'watphou_core_force_lang_url' ) ) {
+		return watphou_core_force_lang_url( $duration_url, 'en' );
 	}
 	if ( is_tax() && function_exists( 'pll_get_term' ) ) {
 		$en_term = (int) pll_get_term( get_queried_object_id(), 'en' );
