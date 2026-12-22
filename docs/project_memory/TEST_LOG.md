@@ -1327,11 +1327,10 @@ Playwright (desktop 1280 and phone 390): day and overnight tables render; 6/8 pa
 
 New 2-day/1-night tour got Twin/Double + Single rows (605/670, 550/620, 510/580); new 1-day tour got one Price column (605, 550, 510); tours that already had a table were left unchanged; loader ran once. Desktop and phone screenshots checked.
 
-<<<<<<< HEAD
 ## 2026-12-21 — SEO quick wins deploy, live
 
 PHP lint (8.3.6, cloud) clean on cf1d429. Live checks before and after: one canonical per page (home, listings, tours, destinations, duration archives in EN/FR/TH), new titles and descriptions, no PHP error, prices and tour schema types unchanged.
-=======
+
 ## 2026-12-21 Google Analytics 4 live check (WT-113)
 
 - Tag `G-472VV10M04` present on `/`, `/fr/`, `/th/`.
@@ -1351,4 +1350,3 @@ PHP lint (8.3.6, cloud) clean on cf1d429. Live checks before and after: one cano
 
 - Removed the provisional lawyer-review paragraph from page 170 in wp-admin; live page checked.
 - `reviewed_en_fr_th.json` still holds that paragraph (FR and TH): a deploy that changes the file would restore it.
->>>>>>> origin/main
