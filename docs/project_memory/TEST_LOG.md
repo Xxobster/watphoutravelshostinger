@@ -1327,6 +1327,28 @@ Playwright (desktop 1280 and phone 390): day and overnight tables render; 6/8 pa
 
 New 2-day/1-night tour got Twin/Double + Single rows (605/670, 550/620, 510/580); new 1-day tour got one Price column (605, 550, 510); tours that already had a table were left unchanged; loader ran once. Desktop and phone screenshots checked.
 
+<<<<<<< HEAD
 ## 2026-12-21 — SEO quick wins deploy, live
 
 PHP lint (8.3.6, cloud) clean on cf1d429. Live checks before and after: one canonical per page (home, listings, tours, destinations, duration archives in EN/FR/TH), new titles and descriptions, no PHP error, prices and tour schema types unchanged.
+=======
+## 2026-12-21 Google Analytics 4 live check (WT-113)
+
+- Tag `G-472VV10M04` present on `/`, `/fr/`, `/th/`.
+- Clean headless browser: `page_view` and `generate_lead` hits accepted (HTTP 204). The lead was a simulated `watphou:booking-sent` event (tour `SETUP TEST`), no inquiry was sent.
+- Analytics Realtime showed 1 active user.
+- Revert: clear the Google Analytics ID field in Settings > Watphou Travels.
+
+## 2026-12-21 Cookie consent and Search Console link
+
+- Plugin `watphou-consent` 1.0.1 installed and active on production (wp-admin upload). Adds the banner for European time zones (Consent Mode) and the Analytics sentence on the EN and FR Privacy Policy.
+- Headless browser: Asia/Vientiane, no banner, `_ga` cookies set. Europe/Paris, banner shown and no cookie before Accept; Accept sets cookies; Decline and withdrawal leave none. No page errors.
+- Search Console domain property linked to the Analytics web stream; watphoutravelsocialmedia added as Search Console owner.
+- Revert: deactivate "Watphou Cookie Consent" in wp-admin > Plugins.
+
+
+## 2026-12-21 French Privacy Policy cleanup
+
+- Removed the provisional lawyer-review paragraph from page 170 in wp-admin; live page checked.
+- `reviewed_en_fr_th.json` still holds that paragraph (FR and TH): a deploy that changes the file would restore it.
+>>>>>>> origin/main

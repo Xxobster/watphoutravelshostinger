@@ -78,7 +78,7 @@ The old DuckDNS demo on Virtual Private Server (VPS) `sm` was removed; `smbistro
 | Final photography | DONE for current pack (September 2026 Nang photos on staging; WT-131) |
 | Google review import | Homepage shows the five newest 4–5 star Google Maps reviews, most recent on the left (WT-143). Daily Places Application Programming Interface refresh is coded and still needs a key (WT-121) |
 | Further FR/TH wording tweaks | OPEN — send an updated `Watphou_EN_FR_TH_reviewed.xlsx` |
-| **Google Analytics 4 (GA4) measurement ID** (`G-XXXXXXXX`) | TODO (WT-113) — Settings → Watphou Travels; do not use on staging |
+| **Google Analytics 4 (GA4) measurement ID** (`G-XXXXXXXX`) | DONE 2026-12-21: `G-472VV10M04` set in Settings > Watphou Travels; `generate_lead` is a key event (WT-113) |
 | **Google Search Console HTML verification** | TODO (WT-114) — **real domain only**, never the Hostinger temporary address |
 | Facebook / Instagram / TripAdvisor URLs | Optional |
 | Official cancellation percentages | UNRESOLVED |
